@@ -1,5 +1,3 @@
-package com.puceTec.Students.exceptions
+﻿package com.puceTec.Students.exceptions
 
-class EmailAlreadyExistsException(
-    message: String
-) : RuntimeException(message)
+class EmailAlreadyExistsException(message: String) : RuntimeException(message)

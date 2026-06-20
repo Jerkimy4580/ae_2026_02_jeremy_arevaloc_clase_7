@@ -13,8 +13,8 @@ fun StudentRequest.toEntity(): Student {
 
 fun Student.toResponse(): StudentResponse {
     return StudentResponse(
-        id = id ?: 0,
+        id = id,
         name = name,
-        email = email ?: ""
+        email = email
     )
 }

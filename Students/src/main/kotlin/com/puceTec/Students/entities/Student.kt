@@ -1,20 +1,17 @@
 package com.puceTec.Students.entities
 
-import jakarta.persistence.Entity
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
-import jakarta.persistence.Id
-import jakarta.persistence.Table
+import jakarta.persistence.*
 
 @Entity
 @Table(name = "students")
-class Student(
-
+open class Student(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id: Long? = null,
+    val id: Long = 0L,
 
-    var name: String = "",
+    val name: String = "",
+    val email: String = "" ,
 
-    var email: String? = null
+    @OneToMany(mappedBy = "student", cascade = [CascadeType.ALL], orphanRemoval = true)
+    val enrollments: MutableList<Enrollment> = mutableListOf()
 )

@@ -1,34 +1,66 @@
-package com.puceTec.Students.controllers
+﻿package com.puceTec.Students.controllers
 
 import com.puceTec.Students.dto.StudentRequest
 import com.puceTec.Students.dto.StudentResponse
 import com.puceTec.Students.services.StudentService
 import org.slf4j.LoggerFactory
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.bind.annotation.*
 
 @RestController
-@RequestMapping("/api/students")
 class StudentController(
-    private val studentService: StudentService
+    val studentService: StudentService
 ) {
 
     private val logger = LoggerFactory.getLogger(StudentController::class.java)
 
-    @PostMapping
+    @PostMapping(value = ["/api/students"])
     fun createStudent(
         @RequestBody request: StudentRequest
     ): StudentResponse {
-        logger.info("Creating student ${request.name}")
+
+        logger.info("Creando estudiante ${request.name}")
+
         return studentService.createStudent(request)
     }
 
-    @GetMapping
+
+    @GetMapping(value = ["/api/students"])
     fun getAllStudents(): List<StudentResponse> {
-        logger.info("Getting all students")
+
+        logger.info("Tomando a todos los estudiantes")
+
         return studentService.getAllStudents()
+    }
+
+
+    @GetMapping("/api/students/{id}")
+    fun getStudentById(
+        @PathVariable id: Long
+    ): StudentResponse {
+
+        return studentService.getStudentById(id)
+    }
+
+
+    @PutMapping("/api/students/{id}")
+    fun updateStudent(
+        @PathVariable id: Long,
+        @RequestBody request: StudentRequest
+    ): StudentResponse {
+
+        logger.info("Actualizando estudiante con id: $id")
+
+        return studentService.updateStudent(id, request)
+    }
+
+
+    @DeleteMapping("/api/students/{id}")
+    fun deleteStudent(
+        @PathVariable id: Long
+    ) {
+
+        logger.info("Eliminando estudiante con id: $id")
+
+        studentService.deleteStudent(id)
     }
 }
